@@ -3,6 +3,18 @@ Welcome to the windows-botify wiki!
 This module uses the windows API, (for python use import win32api/win32gui/win32con) to create an easy mouse and window manager.
 1. [windows_botify.window_api]()
 # Data Types
+## Rect
+Rect is a class to store a rectangle. A rectangle can either be point1 point2 (with a delta x and delta y) or a point with width and heigth.
+### Initalise
+To initalise it you can 
+* Pass in a list with a tuple for point1 and two integers for width, heigt.
+* A list of type [x1,y1,x2,y2]
+* A list containing two points of type tuple
+### Retrive Data
+Use the  `getWidth`/`getHeight` functions to get the width/heigt
+To get two tuples for the two corner points use `getCornerPoints`
+Using `getDimensions` returns a tuple for point1 and two integers (widht, height)
+
 
 ## Window Parameter
 To handle windows in windows windows uses window_handles.
@@ -60,4 +72,18 @@ The coordinates are relative to the window or the screen depending on the value 
 The `Windows_PrintWindow_Flag` is a "magic constant" checkout the [Screenshot fucntion](#screenshot-function) for more informations.
 This function calls the [Screenshot fucntion](#screenshot-function) and then retrievs the pixel at the position (x,y) after correcting x,y if they are not relative to the window
 
+## UI Operations
+To change the window location/size you can use the functions `scale_window(window: Union[str,int], width, height)` and `move_window(window: Union[str,int], x, y)` [Window Parameter](#window-parameter) is either the title or the handle for the window. The window will move to the x, y position or scale to fit the new widht/height.
 
+The `getWindowRect(window: Union[str,int])` returns the rectangle of the window as a [`Rect`](#rect)
+
+## Using a window handle
+### Verify
+To verify a handle call `isValidHandle(handle)` which will return True, if the handle is invalid.
+### Finding a window
+To find a window you can get a list of all window from `get_all_window_titles()`
+
+To convert a window title to a handle use the `getWindowHandle(window_title: str)` function.
+
+To check if a window is open use `isWindowOpen(window_title: str)` with the title of the window.
+(A window handle is only valid for open windows, thereby a valid handle implicitly shows the window is open)
