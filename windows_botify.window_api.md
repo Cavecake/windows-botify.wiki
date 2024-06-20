@@ -11,20 +11,20 @@ This libary supports three modifcations of these states.
 3. Minimize a window using [`minimizeWindow`](#minimizewindowwindow)
 4. A wrapper for these functions is [`enableInputFocus`](#enableFocus)
 
-### `activateWindow(window: Union[str,int])`
+### `activateWindow(window: Union[str,int])` <a name="activatewindowwindow"></a>
 This function takes in a window handle or title check out [Window Parameter](https://github.com/Cavecake/windows-botify/wiki/Data-Types#window-parameter) for more information.
 The window is then activated. It returns the old active window, if there is one.
 
-### `moveWindowToForeground(window: Union[str,int])`
+### `moveWindowToForeground(window: Union[str,int])` <a name="movewindowtoforegroundwindow"></a>
 This function takes in a window handle or title check out [Window Parameter](https://github.com/Cavecake/windows-botify/wiki/Data-Types#window-parameter) for more information.
 The window is then moved to the foreground. Moving a window to the foreground does not alway activate it.
 It returns the old active window, if there is one.
 
-### `minimizeWindow(window: Union[str,int])`
+### `minimizeWindow(window: Union[str,int])`<a name="minimizewindowwindow"></a>
 This function takes in a window handle or title check out [Window Parameter](https://github.com/Cavecake/windows-botify/wiki/Data-Types#window-parameter) for more information.
 The window is then minimized.
 
-### `enableInputFocus(window: Union[str,int], activationLevel = 0)`
+### `enableInputFocus(window: Union[str,int], activationLevel = 0)`<a name="enableFocus"></a>
 This function is a wrapper for the [`activateWindow`](#activatewindowwindow) and [`moveWindowToForeground`](#movewindowtoforegroundwindow) functions.
 The window is passed to the functions, while the activationLevel decides, which function to call.
 The activation levels are described in `window_api.WindowActivationLevels`. 
